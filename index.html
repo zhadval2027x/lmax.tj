@@ -1,86 +1,207 @@
-<!DOCTYPE html>
+<!doctype html><!-- Save this source as index.html to run the standalone web app. -->
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="LMAX AI">
-<title>LMAX AI</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#080d22">
+<title>LMAX AI — магазин телефонов</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 100% 0,#1747c9,transparent 45%),radial-gradient(circle at 0 60%,#06466b,transparent 40%),#02040f;background-attachment:fixed;color:#fff;font:16px/1.4 -apple-system,sans-serif;padding:calc(12px + env(safe-area-inset-top)) 14px calc(40px + env(safe-area-inset-bottom))}
-h1{font:italic 900 46px/1 sans-serif;margin:8px 0;background:linear-gradient(90deg,#fff,#22d3ff,#2563ff);-webkit-background-clip:text;color:transparent}
-h2{font-style:italic;font-size:26px}
-button,input{font:inherit;width:100%;color:#fff;border-radius:14px;padding:13px;margin-bottom:9px}
-input{background:#08102a;border:1px solid #27479a}
-button{border:0;background:linear-gradient(90deg,#2563ff,#06b6d4);font-weight:800}
-.row{display:flex;justify-content:space-between;text-align:left;background:linear-gradient(90deg,#10245e,#070d24);border-left:6px solid #22d3ff;box-shadow:0 0 16px #1d4ed855;padding:18px}
-.card{background:#08102add;border:1px solid #27479a;border-radius:18px;padding:14px;margin-bottom:10px;white-space:pre-wrap;word-wrap:break-word}
-.big{font-size:34px;font-weight:900;color:#22d3ff}
-#ring{width:180px;height:180px;border-radius:50%;margin:10px auto;display:grid;place-items:center}
-#ring span{width:126px;height:126px;border-radius:50%;background:#08102a;display:grid;place-items:center;text-align:center}
-#chart{display:flex;gap:8px;height:130px;align-items:flex-end}
-#chart div{flex:1;text-align:center;font-size:11px}
-#chart i{display:inline-block;width:40%;background:#22d3ff;margin:0 2px;border-radius:5px 5px 0 0}
-#chart i+i{background:#ff4d8d}
+:root{--bg:#080d22;--panel:#111a35;--panel2:#131e3d;--line:rgba(164,183,255,.13);--text:#f3f6ff;--muted:#96a2c6;--blue:#4f8cff;--violet:#a15dff;--green:#38dfac;--red:#ff668a;--radius:22px}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}body{background:radial-gradient(ellipse at 18% 0%,rgba(51,99,255,.2),transparent 35%),radial-gradient(ellipse at 90% 30%,rgba(139,62,255,.13),transparent 35%),#080d22}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}.app{max-width:520px;min-height:100dvh;margin:auto;padding:0 16px calc(98px + env(safe-area-inset-bottom));position:relative}.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5;background:linear-gradient(180deg,rgba(8,13,34,.96),rgba(8,13,34,.78));backdrop-filter:blur(16px);margin:0 -16px;padding:0 18px}.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:23px;font-style:italic;background:linear-gradient(145deg,#4e9cff,#8548ff);box-shadow:0 0 26px #456eff80}.brand-name{font-weight:800;letter-spacing:.7px;font-size:16px}.brand-sub{font-size:10px;color:var(--muted);margin-top:3px;letter-spacing:.3px}.iconbtn{width:40px;height:40px;border:1px solid var(--line);border-radius:14px;background:#111a35aa;display:grid;place-items:center;color:#c6d3ff;font-size:18px}.page{display:none;animation:appear .22s ease}.page.active{display:block}@keyframes appear{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}.heading{font-size:25px;line-height:1.15;margin:12px 0 5px;font-weight:800;letter-spacing:-.6px}.subhead{font-size:12px;color:var(--muted);margin:0 0 18px}.glass{background:linear-gradient(145deg,rgba(24,36,74,.83),rgba(16,23,49,.86));border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 12px 32px #02061445,inset 0 1px rgba(255,255,255,.035);backdrop-filter:blur(12px)}.hero{padding:18px;margin-bottom:13px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:155px;height:155px;border-radius:50%;right:-60px;top:-70px;background:#4b7dff33;filter:blur(4px)}.eyebrow{font-size:11px;color:#aab9e9;display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}.hero-number{font-size:34px;font-weight:850;letter-spacing:-1.3px;margin:10px 0 5px}.positive{color:var(--green)}.negative{color:var(--red)}.month{font-size:11px;color:var(--muted)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{padding:14px 15px;min-height:92px}.stat-label{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:7px}.stat-val{font-size:20px;font-weight:750;margin-top:11px;letter-spacing:-.3px}.stat-icon{font-size:15px;color:#92aaff}.section-head{display:flex;align-items:center;justify-content:space-between;margin:23px 2px 11px}.section-head h2{font-size:16px;margin:0}.linkbtn{border:0;background:none;color:#92b4ff;font-size:12px;padding:6px}.item-list{display:grid;gap:9px}.product-row,.invoice-row,.debt-row,.expense-row{padding:13px 14px;display:flex;align-items:center;gap:11px}.phone-thumb{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,#1d356c,#42266e);display:grid;place-items:center;overflow:hidden;flex:none;font-size:21px}.phone-thumb img{width:100%;height:100%;object-fit:cover}.row-main{min-width:0;flex:1}.row-title{font-weight:700;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row-sub{font-size:10px;color:var(--muted);margin-top:5px}.row-price{text-align:right;font-size:12px;font-weight:700;white-space:nowrap}.row-price small{display:block;color:var(--muted);font-weight:500;font-size:10px;margin-top:4px}.pill{display:inline-flex;padding:5px 9px;border-radius:999px;font-size:10px;font-weight:650;background:#66729b20;color:#cad4f3;border:1px solid #8295d72a}.pill.blue{background:#468dff20;color:#92bdff}.pill.green{background:#20d49b1b;color:#7aefc1}.pill.purple{background:#ab6bff20;color:#d3aaff}.pill.orange{background:#ffb64b1a;color:#ffd18b}.pill.red{background:#ff668a1c;color:#ff9eb4}.fab{border:0;border-radius:14px;padding:11px 14px;color:#fff;font-weight:750;background:linear-gradient(110deg,#387eff,#8f54ff);box-shadow:0 7px 20px #426fff38}.wide{width:100%;padding:14px;margin-top:12px}.nav{position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);background:rgba(9,14,35,.93);border-top:1px solid var(--line);backdrop-filter:blur(18px)}.nav button{border:0;background:none;color:#7f8bab;font-size:9px;padding:5px 0;display:grid;justify-items:center;gap:4px}.nav button .navico{font-size:19px;line-height:21px}.nav button.active{color:#92b5ff}.nav button.active .navico{filter:drop-shadow(0 0 8px #6394ff)}.field{margin:0 0 12px}.field label{display:block;font-size:11px;color:#aab5d4;margin-bottom:6px}.field input,.field select,.field textarea,.chatbox{width:100%;border:1px solid var(--line);border-radius:13px;background:#0b1229;color:var(--text);padding:12px 13px;outline:none}.field textarea{resize:vertical;min-height:75px}.field input:focus,.field select:focus,.field textarea:focus{border-color:#618eff;box-shadow:0 0 0 3px #5685ff1c}.field input::placeholder,.field textarea::placeholder{color:#637092}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.form-card{padding:16px;margin-bottom:13px}.calcbox{padding:13px 14px;border-radius:15px;background:#111b37;border:1px solid #4c76ff35;margin:3px 0 13px}.calcrow{display:flex;justify-content:space-between;font-size:11px;color:#aebbe0;padding:4px 0}.calcrow strong{color:#f6f7ff}.calcrow.total{border-top:1px solid var(--line);padding-top:9px;margin-top:4px;font-size:13px}.empty{padding:24px 16px;text-align:center;color:var(--muted);font-size:12px}.empty .empty-icon{font-size:27px;margin-bottom:8px}.toolbar{display:flex;gap:8px;overflow:auto;padding:3px 0 12px;scrollbar-width:none}.toolbar::-webkit-scrollbar{display:none}.filter{white-space:nowrap;border:1px solid var(--line);background:#111a35;border-radius:999px;padding:8px 12px;color:#9caad0;font-size:11px}.filter.active{background:#407ffb2a;border-color:#477fff74;color:#bcd2ff}.chat-area{height:min(50dvh,440px);min-height:270px;overflow-y:auto;padding:13px;display:flex;flex-direction:column;gap:10px}.bubble{max-width:89%;padding:11px 13px;border-radius:15px;background:#192447;font-size:12px;line-height:1.5;color:#e0e7ff;align-self:flex-start;white-space:pre-wrap}.bubble.me{align-self:flex-end;background:linear-gradient(120deg,#3869d8,#6c46c6)}.quick{display:flex;flex-wrap:wrap;gap:7px;margin:11px 0}.quick button{border:1px solid #537cf53e;background:#111a35;color:#afc6ff;border-radius:999px;padding:8px 10px;font-size:10px}.chat-send{display:grid;grid-template-columns:1fr 48px;gap:8px}.sendbtn{border:0;border-radius:14px;background:linear-gradient(135deg,#438aff,#9957ff);font-size:18px}.inline-note{font-size:10px;color:#7482a8;line-height:1.5;margin:10px 2px}.ig-output{min-height:110px;white-space:pre-wrap;font-size:12px;line-height:1.55;padding:13px;border-radius:15px;background:#0c142c;border:1px solid var(--line);color:#e3eaff}.share-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.share-row button,.secondary{border:1px solid var(--line);border-radius:12px;background:#131d3a;padding:11px 8px;font-size:11px;color:#cbd7ff}.secondary{padding:9px 12px}.split{display:flex;align-items:center;justify-content:space-between;gap:8px}.hr{border:0;border-top:1px solid var(--line);margin:14px 0}.small{font-size:10px;color:var(--muted)}.amount{font-size:14px;font-weight:750}.photo-strip{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.photo-strip img{width:53px;height:53px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}.danger{color:#ff9caf}.toast{position:fixed;z-index:25;bottom:100px;left:50%;transform:translateX(-50%);padding:11px 15px;background:#202b4b;color:#eef2ff;border:1px solid #526da3;border-radius:13px;font-size:12px;box-shadow:0 8px 28px #0008;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}.overlay{position:fixed;z-index:20;inset:0;background:#020615b8;display:none;align-items:flex-end;justify-content:center;padding:0}.overlay.open{display:flex}.sheet{width:min(520px,100%);max-height:90dvh;overflow:auto;background:#0d1530;border:1px solid var(--line);border-radius:24px 24px 0 0;padding:17px 17px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -15px 50px #020514aa}.sheet-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.sheet-top h3{margin:0;font-size:17px}.close{border:0;background:#182343;border-radius:11px;width:34px;height:34px;font-size:18px}.setting-line{padding:13px 14px;margin-bottom:9px}.setting-line .field{margin:0}.fileinput{font-size:10px;color:#9aa8ca}.status-select{padding:6px 8px!important;width:auto!important;font-size:10px!important;border-radius:9px!important}.nowrap{white-space:nowrap}@media(min-width:600px){body{padding:16px 0}.app{min-height:calc(100dvh - 32px);border:1px solid #293458;border-radius:28px;overflow:hidden;box-shadow:0 30px 100px #0008}.topbar{top:0}}
+
+#loginScreen{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
+#loginScreen .box{width:100%;max-width:380px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+#loginScreen h2{margin:0 0 6px;font-size:24px}
+#loginScreen p{color:var(--muted);margin:0 0 18px;font-size:14px}
+#loginScreen input{width:100%;box-sizing:border-box;margin-bottom:12px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:16px}
+#loginScreen button{width:100%;padding:15px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;font-size:16px;font-weight:700}
+#loginErr{color:var(--red);font-size:14px;min-height:20px;margin-bottom:8px}
+#logoutBtn{margin-left:8px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:12px;padding:8px 10px;font-size:13px}
 </style>
 </head>
 <body>
-<h1>LMAX AI</h1>
-<div id="app"></div>
+<div id="loginScreen" style="display:none"><div class="box">
+<h2>LMAX AI</h2><p>Войдите в свой аккаунт</p>
+<div id="loginErr"></div>
+<input id="loginEmail" type="email" autocapitalize="none" autocomplete="username" placeholder="Почта (логин)">
+<input id="loginPass" type="password" autocomplete="current-password" placeholder="Пароль">
+<button id="loginBtn">Войти</button></div></div>
+<main class="app">
+  <header class="topbar">
+    <div class="brand"><div class="logo">L</div><div><div class="brand-name">LMAX AI</div><div class="brand-sub">УПРАВЛЕНИЕ МАГАЗИНОМ</div></div></div>
+    <button class="iconbtn" id="settingsBtn" aria-label="Настройки">⚙</button><button id="logoutBtn">Выйти</button>
+  </header>
+  <section id="home" class="page active">
+    <h1 class="heading">Обзор магазина</h1><p class="subhead" id="todayLabel">Всё важное — в одном месте</p>
+    <div class="glass hero"><div class="eyebrow"><span class="dot"></span> Чистая прибыль за месяц</div><div class="hero-number" id="netProfit">0 сомони</div><div class="month" id="monthLabel"></div></div>
+    <div class="grid2">
+      <div class="glass stat"><div class="stat-label"><span class="stat-icon">↗</span> Доходы</div><div class="stat-val positive" id="monthIncome">0</div></div>
+      <div class="glass stat"><div class="stat-label"><span class="stat-icon">↘</span> Расходы</div><div class="stat-val negative" id="monthExpenses">0</div></div>
+      <div class="glass stat"><div class="stat-label"><span class="stat-icon">▣</span> Закуплено</div><div class="stat-val" id="boughtCount">0 шт.</div></div>
+      <div class="glass stat"><div class="stat-label"><span class="stat-icon">◉</span> В продаже</div><div class="stat-val" id="stockCount">0 шт.</div></div>
+    </div>
+    <div class="section-head"><h2>Товары и прибыль</h2><button class="linkbtn" data-goto="invoices">Все накладные →</button></div>
+    <div class="item-list" id="homeProducts"></div>
+    <button class="fab wide" data-action="new-invoice">＋ Добавить накладную</button>
+  </section>
+  <section id="invoices" class="page">
+    <h1 class="heading">Накладные</h1><p class="subhead">Закупки, доставка и движение товара</p>
+    <div class="toolbar" id="statusFilters">
+      <button class="filter active" data-filter="Все">Все</button><button class="filter" data-filter="В пути">В пути</button><button class="filter" data-filter="Получено">Получено</button><button class="filter" data-filter="Оплачено">Оплачено</button><button class="filter" data-filter="Продано">Продано</button>
+    </div>
+    <div class="item-list" id="invoiceList"></div>
+    <button class="fab wide" data-action="new-invoice">＋ Добавить новую накладную</button>
+  </section>
+  <section id="finance" class="page">
+    <h1 class="heading">Финансы</h1><p class="subhead">Доходы, расходы и расчёты с клиентами</p>
+    <div class="grid2">
+      <div class="glass stat"><div class="stat-label">Доходы за месяц</div><div class="stat-val positive" id="finIncome">0</div></div>
+      <div class="glass stat"><div class="stat-label">Расходы за месяц</div><div class="stat-val negative" id="finExpense">0</div></div>
+    </div>
+    <div class="glass setting-line" style="margin-top:12px"><div class="split"><div><div class="row-title">Курс юаня</div><div class="row-sub">1 CNY в сомони · меняется вручную</div></div><div style="width:110px"><input id="rateInput" type="number" min="0" step="0.01" inputmode="decimal" class="chatbox" style="padding:10px"></div></div></div>
+    <div class="section-head"><h2>Расходы</h2><button class="secondary" id="addExpense">＋ Добавить</button></div>
+    <div class="item-list" id="expenseList"></div>
+    <div class="section-head"><h2>Долги и рассрочка</h2><button class="secondary" id="addDebt">＋ Добавить</button></div>
+    <div class="item-list" id="debtList"></div>
+  </section>
+  <section id="chat" class="page">
+    <h1 class="heading">ИИ-чат</h1><p class="subhead">Спросите о прибыли, остатках или закупках</p>
+    <div class="glass chat-area" id="chatArea"><div class="bubble">Салом! Я помощник LMAX AI. Могу быстро показать данные магазина и подсказать по закупкам.</div></div>
+    <div class="quick"><button>Какая прибыль за месяц?</button><button>Что есть в наличии?</button><button>Сколько товара в пути?</button><button>Самый прибыльный товар?</button></div>
+    <div class="chat-send"><input class="chatbox" id="chatInput" placeholder="Напишите вопрос…" autocomplete="off"><button class="sendbtn" id="sendChat">➤</button></div>
+    <p class="inline-note">Ответы формируются локально на основе ваших записей — подключение к платному ИИ не требуется.</p>
+  </section>
+  <section id="instagram" class="page">
+    <h1 class="heading">Instagram помощник</h1><p class="subhead">Тексты, идеи публикаций и ответы клиентам</p>
+    <div class="glass form-card">
+      <div class="field"><label>Что подготовить?</label><select id="igMode"><option value="post">Описание и хештеги для поста</option><option value="week">План публикаций на неделю</option><option value="reply">Ответ клиенту</option></select></div>
+      <div class="field" id="igProductField"><label>Товар</label><select id="igProduct"></select></div>
+      <div class="field" id="igQuestionField" style="display:none"><label>Вопрос клиента</label><select id="igQuestion"><option value="price">Сколько стоит?</option><option value="stock">Есть в наличии?</option><option value="delivery">Есть доставка?</option></select></div>
+      <button class="fab wide" id="generateIg">Создать текст</button>
+    </div>
+    <div class="section-head"><h2>Готовый текст</h2><button class="linkbtn" id="copyIg">Копировать</button></div>
+    <div class="ig-output" id="igOutput">Выберите формат и нажмите «Создать текст».</div>
+    <div class="share-row"><button id="shareInsta">◎ Instagram</button><button id="shareTelegram">➤ Telegram</button><button id="shareWhatsapp">◉ WhatsApp</button></div>
+    <p class="inline-note">Instagram открывается для публикации вручную. Напоминания включаются в настройках; для уведомлений разрешите их в браузере.</p>
+    <div class="section-head"><h2>Напоминание о посте</h2></div>
+    <div class="glass setting-line"><div class="split"><span class="row-title">Напоминать каждый день</span><input type="checkbox" id="reminderToggle" style="width:20px;height:20px;accent-color:#7c71ff"></div><div class="row-sub">Время можно изменить в настройках</div></div>
+  </section>
+</main>
+<nav class="nav">
+  <button class="active" data-tab="home"><span class="navico">⌂</span>Главная</button>
+  <button data-tab="chat"><span class="navico">✧</span>ИИ-чат</button>
+  <button data-tab="invoices"><span class="navico">▤</span>Накладные</button>
+  <button data-tab="finance"><span class="navico">◈</span>Финансы</button>
+  <button data-tab="instagram"><span class="navico">◎</span>Instagram</button>
+</nav>
+<div class="overlay" id="overlay"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
 <script>
-const $=id=>document.getElementById(id);
-const load=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}};
-const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){alert('Не удалось сохранить')}};
-const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
-const n=v=>parseFloat(String(v||'').replace(',','.'))||0;
-const app=$('app'),add=(...a)=>app.append(...a);
-const btn=(t,f,c)=>{const b=el('button',t,c);b.onclick=f;return b};
-const inputs=a=>a.map(p=>{const i=el('input');i.placeholder=p;if(p.startsWith('Дата')){i.type='date';i.ariaLabel=p;add(el('small',p))}add(i);return i});
-if(!load('ops').length&&load('sales').length)save('ops',load('sales').map(s=>({n:s.n,i:s.c+s.p,e:s.c,d:new Date().toISOString().slice(0,10)})));
-
-const lists={
-'📦 Склад и заказы':['stock',['Модель, память, цвет','Трек-код','QR-код (текстом)','Карго','Статус: в пути / на складе / продан','IMEI, АКБ, состояние']],
-'👤 Клиенты и продажи':['clients',['Имя клиента','Телефон','Что купил, цена']],
-'⏳ Долги и рассрочка':['debts',['Кто должен','Всего, сомони','Уже заплатил','Дата следующего платежа']],
-'🚚 Поставщики':['sup',['Название','Телефон / WeChat','Ссылка 1688','Цены и надёжность']],
-'🧾 Доказательства':['proof',['Что это: чек, переписка','К какому товару','Где лежит фото','Кто добавил']],
-'💡 Идеи и стратегия':['ideas',['Идея или задача']]};
-
-function home(){app.replaceChildren();
- const sum=load('ops').reduce((a,o)=>a+o.i-o.e,0);
- const c=el('div',null,'card');c.append(el('div','Прибыль к цели 70 000'),el('div',Math.round(sum)+' с.','big'),el('div','Нужно в день за год: '+Math.round(70000/365)+' с.'));add(c);
- [['📊 Бухгалтерия',money],['🧮 Калькуляторы',calc],...Object.keys(lists).map(k=>[k,()=>list(k)]),['📸 Instagram и дизайн',insta],['🇨🇳 Китайский помощник',china]].forEach(([t,f])=>{const b=btn(t,()=>page(t,f),'row');b.append(el('span','›'));add(b)});
- add(el('div','ИИ, общая база на троих, QR-камера и загрузка фото ещё не подключены. Сейчас данные хранятся только на этом телефоне.','card'))}
-function page(t,f){app.replaceChildren(btn('‹ Назад',home),el('h2',t));f();scrollTo(0,0)}
-function redo(t,f){page(t,f)}
-
-function money(){const ops=load('ops');let I=0,E=0;const m={};
- ops.forEach(o=>{I+=o.i;E+=o.e;const k=o.d.slice(0,7);m[k]=m[k]||[0,0];m[k][0]+=o.i;m[k][1]+=o.e});
- const r=el('div');r.id='ring';const p=I+E?I/(I+E)*100:50;r.style.background=`conic-gradient(#22d3ff ${p}%,#ff4d8d 0)`;r.append(el('span','Прибыль\n'+Math.round(I-E)+' с.'));r.firstChild.style.whiteSpace='pre';
- add(r,el('div','🔵 Доходы: '+Math.round(I)+' с.   🔴 Расходы: '+Math.round(E)+' с.','card'));
- const ch=el('div',null,'card');ch.id='chart';const max=Math.max(1,...Object.values(m).flat());
- Object.keys(m).sort().slice(-6).forEach(k=>{const d=el('div');m[k].forEach(v=>{const b=el('i');b.style.height=v/max*90+'px';d.append(b)});d.append(el('div',k.slice(5)+'.'+k.slice(2,4)));ch.append(d)});add(ch);
- const [a,b,c]=inputs(['Название','Доход, сомони','Расход, сомони']);
- add(btn('Записать',()=>{if(!a.value||!(n(b.value)||n(c.value)))return alert('Заполните название и сумму');ops.push({n:a.value,i:n(b.value),e:n(c.value),d:new Date().toISOString().slice(0,10)});save('ops',ops);redo('📊 Бухгалтерия',money)}));
- rows('ops',ops,o=>o.d+' · '+o.n+'\n+'+o.i+'  −'+o.e+' сомони','📊 Бухгалтерия',money)}
-
-function rows(key,a,text,t,f){a.forEach((o,i)=>{const d=el('div',text(o),'card');d.onclick=()=>{if(!confirm('Убрать в корзину?'))return;const tr=load('archive');tr.push({key,o:a.splice(i,1)[0]});save('archive',tr);save(key,a);redo(t,f)};add(d)})}
-function list(t){const [key,f]=lists[t],a=load(key),x=inputs(f);
- add(btn('Добавить',()=>{if(!x[0].value)return alert('Заполните первое поле');a.push(x.map(i=>i.value));save(key,a);redo(t,()=>list(t))}));
- const q=inputs(['🔍 Поиск'])[0],start=app.children.length;
- rows(key,a,o=>{if(typeof o=='string')return o;let s=o.map((v,i)=>v?f[i]+': '+v:'').filter(Boolean).join('\n');if(key=='debts')s+='\nОстаток: '+(n(o[1])-n(o[2]))+' сомони';return s},t,()=>list(t));
- q.oninput=()=>[...app.children].slice(start).forEach(c=>c.hidden=!c.textContent.toLowerCase().includes(q.value.toLowerCase()))}
-
-function live(names,f){const x=inputs(names),out=el('div','Введите числа','card big');x.forEach(i=>{i.inputMode='decimal';i.oninput=()=>out.textContent=f(...x.map(j=>n(j.value)))});add(out)}
-function calc(){add(el('div','Себестоимость и прибыль','card'));
- live(['Цена в юанях','Курс: сомони за 1 юань','Карго за штуку, сомони','Другие расходы','Цена продажи'],(y,k,c,o,s)=>{const cost=y*k+c+o;return 'Себестоимость: '+cost.toFixed(0)+' с.'+(s?'\nПрибыль: '+(s-cost).toFixed(0)+' с.':'')});
- add(el('div','Рассрочка','card'));
- live(['Цена телефона','Первый взнос','Сколько месяцев'],(p,v,m)=>m?'В месяц: '+((p-v)/m).toFixed(0)+' с.':'Укажите месяцы')}
-function insta(){const [a,b]=inputs(['Модель','Цена, сомони']),out=el('div','Здесь появится объявление','card');
- add(btn('Составить объявление и Reels',()=>out.textContent='📱 '+(a.value||'iPhone')+'\n💰 '+(b.value||'Цена договорная')+(b.value?' сомони':'')+'\n📍 Душанбе, LMAX.TJ\n#lmaxtj #iphoneдушанбе\n\nReels: крупный план → экран → камера → АКБ → «Пишите в Direct»'),out)}
-function china(){add(el('div','你好！请确认：面容识别、原彩显示、电池健康度、SIM卡。请关闭自动更新，加强包装。谢谢！','card'),el('div','Перевод: проверьте Face ID, True Tone, АКБ и SIM. Отключите автообновление, усильте упаковку.','card'))}
-home();
+(()=>{'use strict';
+const DB_NAME='lmax-ai-local', DB_STORE='app', DB_KEY='state';
+const defaults={rate:1.45,invoices:[],expenses:[],debts:[],reminder:false,reminderTime:'18:00',igDraft:''};
+let state={...defaults},db,filter='Все';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const money=n=>`${Number(n||0).toLocaleString('ru-RU',{maximumFractionDigits:2})} сомони`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dateNow=()=>new Date().toISOString().slice(0,10);
+function openDB(){return new Promise((resolve,reject)=>{if(!('indexedDB'in window)){resolve(null);return}let req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(DB_STORE);req.onsuccess=()=>resolve(req.result);req.onerror=()=>resolve(null)})}
+async function load(){db=await openDB();if(db){try{const v=await new Promise((res,rej)=>{let r=db.transaction(DB_STORE).objectStore(DB_STORE).get(DB_KEY);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});if(v)state={...defaults,...v};return}catch(e){}}
+try{let v=JSON.parse(localStorage.getItem(DB_KEY)||'null');if(v)state={...defaults,...v}}catch(e){toast('Не удалось прочитать сохранённые данные')}}
+function save(){const data=JSON.stringify(state);if(db){try{let tx=db.transaction(DB_STORE,'readwrite');tx.objectStore(DB_STORE).put(state,DB_KEY);tx.oncomplete=()=>{};tx.onerror=()=>fallbackSave(data);return}catch(e){}}fallbackSave(data)}
+function fallbackSave(data){try{localStorage.setItem(DB_KEY,data)}catch(e){toast('Память заполнена. Удалите часть фото или сделайте резервную копию.')}} 
+function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2400)}
+function cost(x){return Number(x.buyCny||0)*Number(state.rate||0)+Number(x.freight||0)+Number(x.other||0)}
+function unitProfit(x){return Number(x.sell||0)-cost(x)}
+function monthKey(d){return (d||'').slice(0,7)===dateNow().slice(0,7)}
+function soldCount(x){return Math.min(Number(x.soldQty||0),Number(x.qty||0))}
+function sums(){let sold=state.invoices.reduce((a,x)=>a+soldCount(x),0);let income=state.invoices.reduce((a,x)=>a+(monthKey(x.date)?soldCount(x)*Number(x.sell||0):0),0);let cogs=state.invoices.reduce((a,x)=>a+(monthKey(x.date)?soldCount(x)*cost(x):0),0);let extra=state.expenses.filter(x=>monthKey(x.date)).reduce((a,x)=>a+Number(x.amount||0),0);let net=income-cogs-extra;let bought=state.invoices.reduce((a,x)=>a+Number(x.qty||0),0);let stock=state.invoices.reduce((a,x)=>a+Math.max(0,Number(x.qty||0)-soldCount(x)),0);return{income,expense:cogs+extra,net,bought,stock,sold}}
+function statusClass(s){return s==='Продано'?'green':s==='Получено'?'blue':s==='Оплачено'?'purple':s==='В пути'?'orange':'blue'}
+function render(){const t=sums();$('#monthLabel').textContent=new Date().toLocaleDateString('ru-RU',{month:'long',year:'numeric'});$('#todayLabel').textContent=new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});$('#netProfit').textContent=money(t.net);$('#netProfit').className='hero-number '+(t.net<0?'negative':'positive');$('#monthIncome').textContent=money(t.income);$('#monthExpenses').textContent=money(t.expense);$('#boughtCount').textContent=`${t.bought} шт.`;$('#stockCount').textContent=`${t.stock} шт.`;$('#finIncome').textContent=money(t.income);$('#finExpense').textContent=money(t.expense);$('#rateInput').value=state.rate;
+const sorted=[...state.invoices].sort((a,b)=>(b.date||'').localeCompare(a.date||''));let home=sorted.slice(0,4);
+$('#homeProducts').innerHTML=home.length?home.map(invoiceCard).join(''):'<div class="glass empty"><div class="empty-icon">▣</div>Добавьте первую накладную — товары появятся здесь.</div>';
+let list=filter==='Все'?sorted:sorted.filter(x=>x.status===filter);$('#invoiceList').innerHTML=list.length?list.map(invoiceCard).join(''):'<div class="glass empty"><div class="empty-icon">▤</div>Накладных пока нет.</div>';
+$('#expenseList').innerHTML=state.expenses.length?[...state.expenses].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(x=>`<div class="glass expense-row"><div class="phone-thumb">↘</div><div class="row-main"><div class="row-title">${esc(x.title)}</div><div class="row-sub">${esc(x.date||'')}</div></div><div class="row-price negative">−${money(x.amount)}<small><button class="linkbtn danger" data-delete-expense="${x.id}">Удалить</button></small></div></div>`).join(''):'<div class="glass empty">Дополнительных расходов пока нет.</div>';
+$('#debtList').innerHTML=state.debts.length?state.debts.map(x=>`<div class="glass debt-row"><div class="phone-thumb">◷</div><div class="row-main"><div class="row-title">${esc(x.name)}</div><div class="row-sub">Срок: ${esc(x.date||'не указан')} · ${esc(x.note||'долг')}</div></div><div class="row-price">${money(x.amount)}<small><button class="linkbtn" data-paid-debt="${x.id}">Отметить оплачено</button></small></div></div>`).join(''):'<div class="glass empty">Долгов и рассрочек пока нет.</div>';
+let products=state.invoices;$('#igProduct').innerHTML=products.length?products.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join(''):'<option value="">Нет товаров — добавьте накладную</option>';$('#reminderToggle').checked=!!state.reminder;
+}
+function invoiceCard(x){let img=x.photo?`<img src="${x.photo}" alt="">`:'📱';let p=unitProfit(x);return `<div class="glass product-row"><div class="phone-thumb">${img}</div><div class="row-main" data-edit-invoice="${x.id}"><div class="row-title">${esc(x.name||'Без названия')}</div><div class="row-sub">Закупка ${money(cost(x))} · Продажа ${money(x.sell)}</div><div class="row-sub"><span class="pill ${statusClass(x.status)}">${esc(x.status||'В пути')}</span> · ${soldCount(x)}/${Number(x.qty||0)} продано</div></div><div class="row-price ${p<0?'negative':'positive'}">${money(p)}<small>прибыль / шт.</small><button class="linkbtn" data-edit-invoice="${x.id}">Изменить</button></div></div>`}
+function goto(tab){$$('.page').forEach(p=>p.classList.toggle('active',p.id===tab));$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));window.scrollTo({top:0,behavior:'smooth'})}
+function showSheet(title,html){$('#sheet').innerHTML=`<div class="sheet-top"><h3>${title}</h3><button class="close" id="closeSheet">×</button></div>${html}`;$('#overlay').classList.add('open');$('#closeSheet').onclick=closeSheet}
+function closeSheet(){$('#overlay').classList.remove('open')}
+function imageData(file,max=1000){return new Promise(resolve=>{if(!file){resolve('');return}let fr=new FileReader();fr.onload=()=>{let im=new Image();im.onload=()=>{let scale=Math.min(1,max/Math.max(im.width,im.height));let c=document.createElement('canvas');c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);c.getContext('2d').drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',.78))};im.onerror=()=>resolve('');im.src=fr.result};fr.onerror=()=>resolve('');fr.readAsDataURL(file)})}
+function invoiceForm(x={}){const edit=!!x.id;showSheet(edit?'Изменить накладную':'Новая накладная',`<form id="invoiceForm">
+<div class="field"><label>Название товара</label><input name="name" required placeholder="Например, iPhone 11, 128 ГБ" value="${esc(x.name||'')}"></div>
+<div class="field"><label>Фото товара</label><input name="photo" class="fileinput" type="file" accept="image/*" capture="environment"><div class="small">Можно выбрать фото из галереи телефона.</div>${x.photo?`<div class="photo-strip"><img src="${x.photo}"></div>`:''}</div>
+<div class="field"><label>Ссылка поставщика</label><input name="supplier" type="url" placeholder="https://…" value="${esc(x.supplier||'')}"></div>
+<div class="form-grid">
+<div class="field"><label>Количество закуплено</label><input name="qty" type="number" min="1" step="1" inputmode="numeric" required value="${x.qty||1}"></div>
+<div class="field"><label>Количество продано</label><input name="soldQty" type="number" min="0" step="1" inputmode="numeric" value="${x.soldQty||0}"></div>
+<div class="field"><label>Оптовая цена (CNY)</label><input name="buyCny" type="number" min="0" step="0.01" inputmode="decimal" value="${x.buyCny||''}"></div>
+<div class="field"><label>Карго за штуку (TJS)</label><input name="freight" type="number" min="0" step="0.01" inputmode="decimal" value="${x.freight||''}"></div>
+<div class="field"><label>Прочие расходы на штуку (TJS)</label><input name="other" type="number" min="0" step="0.01" inputmode="decimal" value="${x.other||''}"></div>
+<div class="field"><label>Цена продажи (TJS)</label><input name="sell" type="number" min="0" step="0.01" inputmode="decimal" value="${x.sell||''}"></div>
+</div>
+<div class="calcbox" id="liveCalc"></div>
+<div class="form-grid"><div class="field"><label>Трек-код</label><input name="tracking" placeholder="Трек-код" value="${esc(x.tracking||'')}"></div><div class="field"><label>Статус</label><select name="status">${['В пути','Получено','Оплачено','Продано'].map(s=>`<option ${x.status===s?'selected':''}>${s}</option>`).join('')}</select></div></div>
+<div class="field"><label>Дата накладной</label><input name="date" type="date" value="${esc(x.date||dateNow())}"></div>
+<div class="field"><label>Фото доказательств (чек, переписка, приёмка)</label><input name="proofs" class="fileinput" type="file" accept="image/*" multiple><div class="photo-strip" id="proofPreview">${(x.proofs||[]).map(p=>`<img src="${p}">`).join('')}</div></div>
+<div class="field"><label>Заметка</label><textarea name="note" placeholder="Дополнительная информация">${esc(x.note||'')}</textarea></div>
+<button class="fab wide" type="submit">${edit?'Сохранить изменения':'Добавить накладную'}</button>${edit?'<button class="secondary wide" type="button" id="deleteInvoice">Удалить накладную</button>':''}
+</form>`);
+const form=$('#invoiceForm');const update=()=>{let d=new FormData(form), buy=Number(d.get('buyCny')||0), fr=Number(d.get('freight')||0), oth=Number(d.get('other')||0), sell=Number(d.get('sell')||0), c=buy*state.rate+fr+oth,p=sell-c;$('#liveCalc').innerHTML=`<div class="calcrow"><span>Себестоимость / шт.</span><strong>${money(c)}</strong></div><div class="calcrow"><span>Прибыль / шт.</span><strong class="${p<0?'negative':'positive'}">${money(p)}</strong></div><div class="calcrow total"><span>Прибыль со всего количества*</span><strong class="${p<0?'negative':'positive'}">${money(p*Number(d.get('qty')||0))}</strong></div><div class="small">*Плановая; фактический доход учитывает число проданных штук.</div>`};
+form.addEventListener('input',update);update();
+form.querySelector('[name=proofs]').onchange=async e=>{$('#proofPreview').innerHTML='';for(const f of e.target.files){let src=await imageData(f,650);if(src)$('#proofPreview').insertAdjacentHTML('beforeend',`<img src="${src}">`)}};
+form.onsubmit=async e=>{e.preventDefault();let d=Object.fromEntries(new FormData(form).entries()),photo=await imageData(form.photo.files[0],900),proofs=[];if(!photo)photo=x.photo||'';if(form.proofs.files.length){for(const f of form.proofs.files){let p=await imageData(f,650);if(p)proofs.push(p)}}else proofs=x.proofs||[];let obj={...x,...d,id:x.id||crypto.randomUUID(),qty:Number(d.qty||0),soldQty:Number(d.soldQty||0),buyCny:Number(d.buyCny||0),freight:Number(d.freight||0),other:Number(d.other||0),sell:Number(d.sell||0),photo,proofs,date:d.date||dateNow()};if(obj.soldQty>obj.qty){toast('Продано не может быть больше закупленного');return}let i=state.invoices.findIndex(a=>a.id===obj.id);if(i<0)state.invoices.unshift(obj);else state.invoices[i]=obj;save();render();closeSheet();toast('Накладная сохранена')};
+if(edit)$('#deleteInvoice').onclick=()=>{if(confirm('Удалить накладную и её фото?')){state.invoices=state.invoices.filter(a=>a.id!==x.id);save();render();closeSheet();toast('Накладная удалена')}};
+}
+function expenseForm(){showSheet('Новый расход',`<form id="expenseForm"><div class="field"><label>Название расхода</label><input name="title" required placeholder="Например, упаковка"></div><div class="field"><label>Сумма (сомони)</label><input name="amount" type="number" min="0" step="0.01" required inputmode="decimal"></div><div class="field"><label>Дата</label><input name="date" type="date" value="${dateNow()}"></div><button class="fab wide">Добавить расход</button></form>`);$('#expenseForm').onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.currentTarget));state.expenses.unshift({...d,id:crypto.randomUUID(),amount:Number(d.amount)});save();render();closeSheet();toast('Расход добавлен')}}
+function debtForm(){showSheet('Долг / рассрочка',`<form id="debtForm"><div class="field"><label>Имя клиента</label><input name="name" required placeholder="Имя клиента"></div><div class="field"><label>Сумма (сомони)</label><input name="amount" type="number" min="0" step="0.01" required inputmode="decimal"></div><div class="field"><label>Дата возврата</label><input name="date" type="date"></div><div class="field"><label>Комментарий</label><input name="note" placeholder="Например, рассрочка"></div><button class="fab wide">Сохранить</button></form>`);$('#debtForm').onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.currentTarget));state.debts.unshift({...d,id:crypto.randomUUID(),amount:Number(d.amount)});save();render();closeSheet();toast('Запись добавлена')}}
+function chatAnswer(q){let t=sums(),txt=q.toLowerCase();if(/прибыл|доход|месяц/.test(txt))return `За ${new Date().toLocaleDateString('ru-RU',{month:'long'})}:\n• Доходы: ${money(t.income)}\n• Расходы: ${money(t.expense)}\n• Чистая прибыль: ${money(t.net)}.`;
+if(/налич|склад|остат|товар/.test(txt)&&!/самый|прибыль/.test(txt)){let stock=state.invoices.filter(x=>Number(x.qty)>soldCount(x));return stock.length?`В наличии ${t.stock} шт.:\n${stock.map(x=>`• ${x.name}: ${Number(x.qty)-soldCount(x)} шт.`).join('\n')}`:'На складе сейчас нет товара по внесённым накладным.'}
+if(/пути|дорог|достав/.test(txt)){let a=state.invoices.filter(x=>x.status==='В пути');return a.length?`В пути ${a.reduce((s,x)=>s+Number(x.qty||0)-soldCount(x),0)} шт.:\n${a.map(x=>`• ${x.name}${x.tracking?` — трек ${x.tracking}`:''}`).join('\n')}`:'Накладных со статусом «В пути» нет.'}
+if(/самый|марж|выгод/.test(txt)){let best=[...state.invoices].sort((a,b)=>unitProfit(b)-unitProfit(a))[0];return best?`Наибольшая прибыль с единицы у «${best.name}»: ${money(unitProfit(best))} за штуку.`:'Добавьте товары, чтобы сравнить прибыль.'}
+if(/закуп/.test(txt))return `Всего закуплено ${t.bought} шт., в продаже осталось ${t.stock} шт. Текущий курс: 1 CNY = ${state.rate} сомони. Проверьте себестоимость в накладных перед следующей закупкой.`;
+return 'Могу подсказать чистую прибыль за месяц, остатки на складе, товары в пути и самый прибыльный товар. Попробуйте одну из быстрых кнопок.'}
+function sendMsg(q){if(!q.trim())return;let area=$('#chatArea');area.insertAdjacentHTML('beforeend',`<div class="bubble me">${esc(q)}</div><div class="bubble">${esc(chatAnswer(q))}</div>`);$('#chatInput').value='';area.scrollTop=area.scrollHeight}
+function makeIg(){let mode=$('#igMode').value,out='';if(mode==='week'){out=`ПЛАН ПУБЛИКАЦИЙ НА НЕДЕЛЮ — LMAX.TJ\n\nПн — Новинка недели: фото товара + цена и ключевые характеристики.\nВт — Полезный совет: как выбрать память и состояние телефона.\nСр — Обзор товара: короткое видео, камера и комплект.\nЧт — Ответы на вопросы: доставка, оплата, наличие.\nПт — Подборка недели: 2–3 модели под разные задачи.\nСб — Отзыв клиента или распаковка заказа (с разрешения клиента).\nВс — Актуальные остатки и приглашение написать в Direct.\n\nДобавляйте реальные цены и наличие перед публикацией. #LMAXTJ #Душанбе #Телефоны`; }
+else{let x=state.invoices.find(a=>a.id===$('#igProduct').value);if(!x){toast('Сначала добавьте товар в накладные');return}if(mode==='post')out=`📱 ${x.name} — уже в LMAX.TJ!\n\nЦена: ${money(x.sell)}\n${Math.max(0,Number(x.qty)-soldCount(x))>0?`В наличии: ${Number(x.qty)-soldCount(x)} шт.\n`:''}Напишите нам в Direct, чтобы уточнить детали и оформить заказ. Доставка по Душанбе — уточняйте у менеджера.\n\n#LMAXTJ #Душанбе #Смартфон #ТелефоныТаджикистан #iPhone #Техника`;else{let q=$('#igQuestion').value;out=q==='price'?`Здравствуйте! ${x.name} стоит ${money(x.sell)}. Напишите, если хотите уточнить комплектацию или оформить заказ.`:q==='stock'?`Здравствуйте! ${x.name}: ${Math.max(0,Number(x.qty)-soldCount(x))>0?`есть в наличии (${Number(x.qty)-soldCount(x)} шт.)`:'сейчас нет в наличии'}. Напишите нам — поможем подобрать вариант.`:`Здравствуйте! Доставку по Душанбе можно согласовать при оформлении заказа. Напишите адрес и удобное время — уточним условия.`}}
+$('#igOutput').textContent=out;state.igDraft=out;save()}
+function share(platform){let text=$('#igOutput').textContent;if(!text||text.startsWith('Выберите')){toast('Сначала подготовьте текст');return}let url=platform==='whatsapp'?`https://wa.me/?text=${encodeURIComponent(text)}`:platform==='telegram'?`https://t.me/share/url?url=${encodeURIComponent('https://instagram.com/')}&text=${encodeURIComponent(text)}`:'https://www.instagram.com/';window.open(url,'_blank','noopener');}
+function reminderCheck(){if(!state.reminder)return;let k='lmax-last-reminder',now=new Date(),today=now.toISOString().slice(0,10),[h,m]=state.reminderTime.split(':').map(Number);if(now.getHours()===h&&now.getMinutes()===m&&localStorage.getItem(k)!==today){localStorage.setItem(k,today);if('Notification'in window&&Notification.permission==='granted')new Notification('LMAX AI',{body:'Пора опубликовать пост в Instagram 📱'});else toast('Пора опубликовать пост в Instagram 📱')}}
+$$('.nav button').forEach(b=>b.onclick=()=>goto(b.dataset.tab));$$('[data-goto]').forEach(b=>b.onclick=()=>goto(b.dataset.goto));
+document.addEventListener('click',e=>{let n=e.target.closest('[data-action]');if(n&&n.dataset.action==='new-invoice')invoiceForm();let ed=e.target.closest('[data-edit-invoice]');if(ed){let x=state.invoices.find(a=>a.id===ed.dataset.editInvoice);if(x)invoiceForm(x)}let de=e.target.closest('[data-delete-expense]');if(de){state.expenses=state.expenses.filter(x=>x.id!==de.dataset.deleteExpense);save();render()}let paid=e.target.closest('[data-paid-debt]');if(paid){state.debts=state.debts.filter(x=>x.id!==paid.dataset.paidDebt);save();render();toast('Долг отмечен как оплаченный')}});
+$('#statusFilters').onclick=e=>{let b=e.target.closest('[data-filter]');if(!b)return;filter=b.dataset.filter;$$('#statusFilters .filter').forEach(x=>x.classList.toggle('active',x===b));render()};
+$('#rateInput').onchange=e=>{let n=Number(e.target.value);if(n>0){state.rate=n;save();render();toast('Курс обновлён')}else{e.target.value=state.rate;toast('Введите курс больше нуля')}};
+$('#addExpense').onclick=expenseForm;$('#addDebt').onclick=debtForm;
+$('#sendChat').onclick=()=>sendMsg($('#chatInput').value);$('#chatInput').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();sendMsg(e.target.value)}};$$('.quick button').forEach(b=>b.onclick=()=>sendMsg(b.textContent));
+$('#igMode').onchange=()=>{let r=$('#igMode').value==='reply';$('#igQuestionField').style.display=r?'block':'none';$('#igProductField').style.display=$('#igMode').value==='week'?'none':'block'};$('#generateIg').onclick=makeIg;
+$('#copyIg').onclick=async()=>{let t=$('#igOutput').textContent;try{await navigator.clipboard.writeText(t);toast('Текст скопирован')}catch(e){toast('Не удалось скопировать — выделите текст вручную')}};
+$('#shareInsta').onclick=()=>share('instagram');$('#shareTelegram').onclick=()=>share('telegram');$('#shareWhatsapp').onclick=()=>share('whatsapp');
+$('#reminderToggle').onchange=async e=>{if(e.target.checked&&'Notification'in window&&Notification.permission==='default'){let p=await Notification.requestPermission();if(p!=='granted'){e.target.checked=false;toast('Разрешите уведомления в настройках браузера');return}}state.reminder=e.target.checked;save();toast(state.reminder?'Напоминание включено':'Напоминание отключено')};
+$('#settingsBtn').onclick=()=>showSheet('Настройки и резервная копия',`<div class="glass setting-line"><div class="field"><label>Время ежедневного напоминания</label><input id="reminderTimeInput" type="time" value="${esc(state.reminderTime)}"></div></div><div class="glass setting-line"><div class="row-title">Резервная копия</div><div class="row-sub">Сохраните файл, чтобы перенести данные или восстановить их.</div><button class="secondary wide" id="exportData">Скачать резервную копию</button><div class="field" style="margin-top:12px"><label>Восстановить из файла</label><input id="importData" type="file" accept="application/json" class="fileinput"></div></div><div class="inline-note">Данные сохраняются на этом устройстве в браузере. Очистка данных браузера может удалить записи — делайте резервную копию.</div><button class="secondary wide danger" id="clearData">Удалить все данные приложения</button>`);
+$('#sheet').addEventListener('change',e=>{if(e.target.id==='reminderTimeInput'){state.reminderTime=e.target.value||'18:00';save();toast('Время напоминания обновлено')}});
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='exportData'){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lmax-ai-backup.json';a.click();URL.revokeObjectURL(a.href);toast('Резервная копия готова')}if(e.target.id==='clearData'&&confirm('Удалить все накладные, финансы и настройки?')){state={...defaults};save();render();closeSheet();toast('Данные удалены')}});
+$('#sheet').addEventListener('change',e=>{if(e.target.id==='importData'&&e.target.files[0]){let r=new FileReader();r.onload=()=>{try{let v=JSON.parse(r.result);if(!Array.isArray(v.invoices)||!Array.isArray(v.expenses)||!Array.isArray(v.debts))throw Error();state={...defaults,...v};save();render();closeSheet();toast('Данные восстановлены')}catch(err){toast('Файл резервной копии не распознан')}};r.readAsText(e.target.files[0])}});
+$('#overlay').onclick=e=>{if(e.target.id==='overlay')closeSheet()};
+const SB_URL='https://eonhhxdsnjlfjxcrxhnr.supabase.co',SB_KEY='sb_publishable_xYvNB6iXOCzkbXj6l3qERg_rg09dRGW';
+let session=null,pushTimer=null,lastRemote=null,pushing=false;
+function loadSession(){try{session=JSON.parse(localStorage.getItem('lmax_session')||'null')}catch(e){session=null}}
+function storeSession(x){session=x;try{localStorage.setItem('lmax_session',JSON.stringify(x))}catch(e){}}
+function sbHeaders(extra){return Object.assign({apikey:SB_KEY,Authorization:'Bearer '+(session&&session.access_token),'Content-Type':'application/json'},extra||{})}
+async function tokenReq(grant,body){const r=await fetch(SB_URL+'/auth/v1/token?grant_type='+grant,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();if(!r.ok)throw new Error(j.error_description||j.msg||'error');j.expires_at=Date.now()+(j.expires_in-60)*1000;storeSession(j);return j}
+async function ensureFresh(){if(!session)return false;if(Date.now()<session.expires_at)return true;try{await tokenReq('refresh_token',{refresh_token:session.refresh_token});return true}catch(e){session=null;localStorage.removeItem('lmax_session');return false}}
+async function pullRemote(){if(!(await ensureFresh()))return null;const r=await fetch(SB_URL+'/rest/v1/app_state?id=eq.1&select=data,updated_at',{headers:sbHeaders()});if(!r.ok)throw new Error('pull');const a=await r.json();return a[0]||null}
+async function pushRemote(){if(!(await ensureFresh()))return;pushing=true;try{const r=await fetch(SB_URL+'/rest/v1/app_state?id=eq.1',{method:'PATCH',headers:sbHeaders({Prefer:'return=representation'}),body:JSON.stringify({data:state,updated_at:new Date().toISOString()})});if(r.ok){const a=await r.json();if(a[0])lastRemote=a[0].updated_at}}catch(e){}finally{pushing=false}}
+function schedulePush(){if(!session)return;clearTimeout(pushTimer);pushTimer=setTimeout(pushRemote,1200)}
+const _save=save;save=function(){_save();schedulePush()};
+function showLogin(msg){$('#loginScreen').style.display='flex';$('#loginErr').textContent=msg||''}
+async function afterLogin(){$('#loginScreen').style.display='none';try{const rem=await pullRemote();if(rem){const d=rem.data||{};lastRemote=rem.updated_at;if(Object.keys(d).length){state={...defaults,...d}}else{await pushRemote()}}}catch(e){}render();if(state.igDraft)$('#igOutput').textContent=state.igDraft;setInterval(poll,25000)}
+async function poll(){if(pushing||pushTimer)return;try{const rem=await pullRemote();if(rem&&rem.updated_at!==lastRemote&&rem.data&&Object.keys(rem.data).length){lastRemote=rem.updated_at;state={...defaults,...rem.data};render()}}catch(e){}}
+async function doLogin(){const email=$('#loginEmail').value.trim(),pass=$('#loginPass').value;if(!email||!pass){$('#loginErr').textContent='Введите почту и пароль';return}$('#loginBtn').textContent='Входим...';try{await tokenReq('password',{email,password:pass});await afterLogin()}catch(e){$('#loginErr').textContent='Неверная почта или пароль'}$('#loginBtn').textContent='Войти'}
+async function init(){await load();loadSession();$('#loginBtn').onclick=doLogin;$('#loginPass').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});$('#logoutBtn').onclick=()=>{localStorage.removeItem('lmax_session');location.reload()};setInterval(reminderCheck,30000);if(session&&await ensureFresh()){await afterLogin()}else{showLogin()}}
+init();
+})();
 </script>
 </body>
 </html>
