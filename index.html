@@ -45,6 +45,51 @@
 .plab{color:var(--muted);font-size:12px;margin:12px 0 6px}
 .pin{width:100%;padding:13px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:16px}
 .ptag{display:inline-block;padding:3px 8px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);font-size:11px;margin:4px 4px 0 0}.pwarn{background:rgba(255,102,138,.12);border:1px solid rgba(255,102,138,.35);border-radius:12px;padding:8px;font-size:12px;margin-top:8px}.pbtn.sm{padding:9px;font-size:13px;margin:0}.pchip.red{color:var(--red)}</style>
+
+<style id="lmax-cloud-2-0">
+:root{--bg:#070c18;--panel:#0d1729;--panel2:#12213a;--line:rgba(135,171,222,.14);--text:#f2f6ff;--muted:#8295b5;--blue:#55b5ff;--violet:#8876ff;--green:#46dfb1;--red:#ff7896}
+html,body{margin:0;min-height:100%;background:#070c18;color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif}
+body{background:radial-gradient(ellipse at 75% -15%,rgba(40,116,210,.16),transparent 35%),#070c18}
+button,input,select,textarea{font:inherit}.app.lmax-shell{max-width:none;width:100%;min-height:100dvh;margin:0;padding:0;display:grid;grid-template-columns:248px minmax(0,1fr);gap:0}
+.sidebar{height:100dvh;position:sticky;top:0;padding:25px 17px 16px;background:rgba(9,17,31,.96);border-right:1px solid rgba(140,174,221,.12);display:flex;flex-direction:column;z-index:20}
+.side-brand{display:flex;align-items:center;gap:12px;padding:2px 7px 35px}.side-brand .logo,.mobile-brand .logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#4cc8ff,#367af4 55%,#7862ed);box-shadow:0 0 28px #348fff45;display:grid;place-items:center;color:white;font-size:23px;font-weight:900}
+.brand-name{font-weight:850;font-size:15px;letter-spacing:1px}.brand-name span{color:#83bfff}.brand-sub{font-size:8px;letter-spacing:1.5px;color:#7187a8;margin-top:4px}
+.side-label{font-size:9px;letter-spacing:1.7px;color:#627796;font-weight:800;padding:0 12px 12px}
+.side-nav{display:grid;gap:6px}.side-nav button{height:46px;width:100%;display:flex;align-items:center;gap:13px;padding:0 13px;border:1px solid transparent;border-radius:13px;background:transparent;color:#91a3c0;text-align:left;font-size:12px;font-weight:600;position:relative}
+.side-nav button i{font-style:normal;font-size:18px;width:20px;text-align:center;color:#8ba9ce}.side-nav button.active{background:linear-gradient(100deg,rgba(49,139,228,.19),rgba(91,104,229,.1));border-color:rgba(88,163,246,.18);color:#e3f2ff}.side-nav button.active i{color:#70c5ff}.live-dot,.online-tag i,.system-status i,.live-pill i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#43e0ae;box-shadow:0 0 10px #43e0ae}
+.side-nav .live-dot{margin-left:auto}.side-bottom{margin-top:auto}.team-mini{display:flex;align-items:center;gap:10px;padding:14px 9px;margin-bottom:14px;border:1px solid rgba(133,170,224,.12);border-radius:15px;background:#101d31}.team-avatars{display:flex;padding-left:4px}.team-avatars b{width:23px;height:23px;border-radius:50%;display:grid;place-items:center;margin-left:-4px;border:2px solid #101d31;background:#285d91;color:#e6f4ff;font-size:9px}.team-avatars b:nth-child(2){background:#6053a4}.team-avatars b:nth-child(3){background:#236d69}.team-mini strong,.side-user strong{display:block;font-size:10px}.team-mini small,.side-user small{display:block;color:#7389a9;font-size:9px;margin-top:4px}.side-settings{width:100%;text-align:left;background:none;border:0;color:#94a8c5;padding:11px 10px;font-size:11px}.side-user{border-top:1px solid var(--line);padding:15px 3px 0;display:flex;align-items:center;gap:9px}.user-orb{width:31px;height:31px;border-radius:11px;background:linear-gradient(145deg,#399fe9,#625ce8);display:grid;place-items:center;font-weight:800}.side-user>span:nth-child(2){flex:1}.side-user button{border:0;background:transparent;color:#8097b7;font-size:17px}
+.main-column{min-width:0;min-height:100dvh}.topbar{height:70px;position:sticky;top:0;z-index:15;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(22px,4vw,56px);background:rgba(7,12,24,.82);border-bottom:1px solid rgba(139,173,220,.1);backdrop-filter:blur(22px)}
+.crumb{font-size:11px;color:#7185a4}.crumb b{padding:0 10px;color:#405775}.crumb strong{color:#dceaff;font-weight:650}.top-actions{display:flex;align-items:center;gap:17px}.system-status{font-size:10px;color:#8fa4c1}.system-status i{margin-right:7px}.topbar .iconbtn{display:none}
+.mobile-brand{display:none}.content-area{max-width:1320px;margin:0 auto;padding:30px clamp(22px,4vw,56px) 70px}
+.page{display:none;animation:cloudIn .25s ease}.page.active{display:block}@keyframes cloudIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.welcome-row{display:flex;justify-content:space-between;align-items:center;margin:0 0 21px}.eyebrow-line{font-size:9px;letter-spacing:1.8px;color:#83a6d0;font-weight:800;display:flex;align-items:center;gap:12px}.live-pill{font-size:8px;letter-spacing:1px;color:#6ee3ba;border:1px solid rgba(67,224,174,.2);background:rgba(67,224,174,.07);border-radius:30px;padding:5px 8px}.live-pill i{margin-right:5px;width:5px;height:5px}
+.heading{font-size:30px;letter-spacing:-1.1px;font-weight:800;margin:12px 0 7px}.subhead{font-size:12px;color:#8094b4;margin:0 0 17px}.welcome-orb{width:66px;height:66px;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 20%,#327fc4,#172b55 60%,#17203c);border:1px solid rgba(112,177,255,.25);box-shadow:0 0 40px rgba(55,136,236,.15);color:#a9d8ff}.welcome-orb span{font-size:25px}.welcome-orb small{font-size:8px;letter-spacing:2px}
+.command-panel{border:1px solid rgba(94,165,239,.22);border-radius:20px;padding:18px 20px;margin:0 0 25px;background:radial-gradient(ellipse at 95% 5%,rgba(45,131,222,.2),transparent 38%),linear-gradient(115deg,#102643,#101a31 70%);box-shadow:0 18px 50px rgba(0,0,0,.16)}
+.command-top{display:flex;align-items:center;gap:11px}.ai-mark{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#42c7ff,#526cf5);font-size:20px;box-shadow:0 0 22px #348ff544}.command-copy{flex:1}.command-copy strong{display:block;font-size:12px}.command-copy small{display:block;font-size:9px;color:#839bbc;margin-top:4px}.online-tag{font-size:8px;letter-spacing:1px;color:#6fe0b7}.online-tag i{margin-right:5px;width:5px;height:5px}.command-prompt{font-size:16px;font-weight:700;margin:17px 0 13px;letter-spacing:-.3px}.command-actions{display:flex;flex-wrap:wrap;gap:8px}.command-actions button{border:1px solid rgba(129,176,232,.17);background:rgba(9,22,42,.55);border-radius:10px;padding:9px 12px;color:#b5d4f8;font-size:10px;font-weight:650}
+.overview-label{display:flex;justify-content:space-between;align-items:center;margin:0 2px 11px}.overview-label span{font-size:9px;letter-spacing:1.7px;color:#8ba4c5;font-weight:800}.overview-label small{font-size:9px;color:#617795}
+.glass{background:linear-gradient(145deg,rgba(17,31,52,.96),rgba(11,20,36,.98));border:1px solid rgba(134,171,219,.13);border-radius:18px;box-shadow:0 13px 35px rgba(0,0,0,.13)}
+.hero{padding:19px 21px;margin-bottom:11px;background:radial-gradient(circle at 92% 15%,rgba(51,145,255,.2),transparent 30%),linear-gradient(110deg,#142e4d,#101d35);border-color:rgba(86,164,241,.22)}
+.hero-number{font-size:32px;font-weight:850;letter-spacing:-1px;margin:10px 0 4px}.eyebrow{font-size:10px;color:#9cb5d4}.month{font-size:10px;color:#7791b3}
+.grid2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.stat{padding:15px;min-height:88px}.stat-label{font-size:10px;color:#8da2c0}.stat-val{font-size:18px;font-weight:800;margin-top:12px}.positive{color:#53dcb2}.negative{color:#ff829d}
+.section-head{margin:24px 2px 11px}.section-head h2{font-size:14px;font-weight:750}.linkbtn{color:#83bcf6}.item-list{gap:9px}.product-row,.invoice-row,.debt-row,.expense-row,.pcard{background:linear-gradient(130deg,#111f36,#0c1729);border:1px solid rgba(134,171,219,.12);border-radius:15px;padding:13px}
+.fab,.pbtn{background:linear-gradient(110deg,#258edb,#4f77ed);border:1px solid rgba(142,200,255,.18);border-radius:12px;box-shadow:0 8px 23px rgba(36,126,217,.16)}.wide{padding:13px;margin-top:11px}
+.workspace-label{margin-top:27px}.workspace-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.workspace-tile{min-height:146px;text-align:left;padding:15px;border-radius:16px;border:1px solid rgba(130,169,220,.13);background:linear-gradient(145deg,#12223a,#0c1729);display:flex;flex-direction:column;align-items:flex-start;gap:8px;color:#e7f1ff}.tile-icon{width:31px;height:31px;border-radius:10px;display:grid;place-items:center;font-size:17px;background:#15395a;color:#72caff}.tile-icon.violet{background:#29234f;color:#a99aff}.tile-icon.green{background:#143b36;color:#66dfb5}.tile-icon.pink{background:#42233f;color:#ff9bd1}.workspace-tile strong{font-size:11px}.workspace-tile small{font-size:9px;color:#8297b6;line-height:1.4}.workspace-tile b{font-size:9px;color:#7fbaff;margin-top:auto;font-weight:650}
+.nav.mobile-nav{display:none}
+.page:not(#home)>.heading{margin-top:3px}.page:not(#home){max-width:1100px}.toolbar{gap:7px}.filter{border-radius:9px;background:#101e34;border-color:var(--line)}.filter.active{background:#183b60;border-color:#397ec0;color:#bfe3ff}
+.form-card,.setting-line,.chat-area{background:linear-gradient(145deg,#111f36,#0c1729);border:1px solid var(--line);border-radius:17px}.field input,.field select,.field textarea,.chatbox,.pin{background:#091426;border:1px solid rgba(132,169,219,.17);border-radius:11px}
+.chat-area{min-height:240px}.bubble{border-radius:13px;background:#172b48}.quick button,.share-row button,.secondary,.pchip{border-radius:10px;background:#132640;border:1px solid rgba(130,171,224,.16);color:#b7d2f2}
+.sendbtn{border-radius:11px;background:linear-gradient(130deg,#299cdd,#596cf0)}
+.overlay{background:rgba(1,5,12,.74);backdrop-filter:blur(7px)}.sheet{background:linear-gradient(150deg,#14243d,#0b1527);border:1px solid rgba(136,176,230,.18);border-radius:23px 23px 0 0}
+#jBtn{background:linear-gradient(145deg,#37c2ff,#397df0 60%,#745df0);box-shadow:0 8px 28px #2e8be95c;border:1px solid #8bcaff55}
+#jPanel{background:linear-gradient(145deg,#14243d,#0b1527);border:1px solid rgba(136,176,230,.2);border-radius:20px}
+#loginScreen{background:radial-gradient(ellipse at 20% 10%,rgba(39,123,215,.22),transparent 38%),#070c18}#loginScreen .box{background:#10203a;border:1px solid var(--line);border-radius:22px}
+@media(max-width:900px){.app.lmax-shell{grid-template-columns:205px minmax(0,1fr)}.sidebar{padding:20px 12px}.content-area{padding:25px 22px 55px}.workspace-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){
+ .app.lmax-shell{display:block;min-height:100dvh}.sidebar{display:none}.topbar{height:65px;padding:0 16px}.mobile-brand{display:flex;align-items:center;gap:10px}.mobile-brand .logo{width:36px;height:36px;border-radius:12px;font-size:20px}.mobile-brand .brand-name{font-size:13px}.mobile-brand .brand-sub{font-size:7px}.crumb,.system-status{display:none}.topbar .iconbtn{display:grid;width:35px;height:35px;border-radius:11px;background:#11213a;border:1px solid var(--line);color:#b9d9fa}.content-area{padding:20px 15px calc(105px + env(safe-area-inset-bottom))}.welcome-row{margin-bottom:16px}.heading{font-size:25px}.welcome-orb{width:53px;height:53px;border-radius:17px}.command-panel{padding:15px;border-radius:17px}.command-prompt{font-size:14px}.command-actions button{font-size:9px;padding:9px}.grid2{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{min-height:86px;padding:13px}.stat-val{font-size:17px}.hero-number{font-size:29px}.workspace-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.workspace-tile{min-height:138px;padding:13px}.nav.mobile-nav{display:grid;position:fixed;bottom:0;left:0;transform:none;width:100%;grid-template-columns:repeat(5,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom));background:rgba(7,14,26,.94);border-top:1px solid rgba(135,171,222,.15);backdrop-filter:blur(22px);z-index:30}.nav button{font-size:9px;color:#778eae}.nav button.active{color:#8bcaff}.nav button .navico{font-size:18px}.section-head{margin-top:21px}.page:not(#home){padding-bottom:10px}#jBtn{bottom:91px;right:15px}
+}
+@media(max-width:370px){.content-area{padding-left:12px;padding-right:12px}.command-actions{gap:6px}.command-actions button{padding:8px 9px}.welcome-row .heading{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 <div id="loginScreen" style="display:none"><div class="box">
@@ -53,13 +98,39 @@
 <input id="loginEmail" type="email" autocapitalize="none" autocomplete="username" placeholder="Почта (логин)">
 <input id="loginPass" type="password" autocomplete="current-password" placeholder="Пароль">
 <button id="loginBtn">Войти</button></div></div>
-<main class="app">
-  <header class="topbar">
-    <div class="brand"><div class="logo">L</div><div><div class="brand-name">LMAX AI</div><div class="brand-sub">УПРАВЛЕНИЕ МАГАЗИНОМ</div></div></div>
-    <button class="iconbtn" id="settingsBtn" aria-label="Настройки">⚙</button><button id="logoutBtn">Выйти</button><span id="syncSt" style="font-size:11px;color:var(--muted);margin-left:6px;max-width:130px;display:inline-block;vertical-align:middle"></span>
-  </header>
+<main class="app lmax-shell">
+  <aside class="sidebar">
+    <div class="side-brand"><div class="logo">L</div><div><div class="brand-name">LMAX<span> CLOUD</span></div><div class="brand-sub">BUSINESS INTELLIGENCE</div></div></div>
+    <div class="side-label">WORKSPACE</div>
+    <nav class="side-nav">
+      <button class="active" data-tab="home"><i>◫</i><span>Обзор</span></button>
+      <button data-tab="chat"><i>✧</i><span>LMAX Intelligence</span><b class="live-dot"></b></button>
+      <button data-tab="invoices"><i>▤</i><span>Закупки и накладные</span></button>
+      <button data-tab="phones"><i>▣</i><span>Склад и товары</span></button>
+      <button data-tab="finance"><i>◈</i><span>Финансы</span></button>
+      <button data-tab="instagram"><i>◎</i><span>Social Studio</span></button>
+    </nav>
+    <div class="side-bottom">
+      <div class="team-mini"><div class="team-avatars"><b>U</b><b>B</b><b>+</b></div><div><strong>Команда LMAX</strong><small>Общее рабочее пространство</small></div></div>
+      <button class="side-settings" id="settingsBtn">⚙ Настройки</button>
+      <div class="side-user"><span class="user-orb">L</span><span><strong>LMAX Workspace</strong><small id="syncSt">Синхронизация</small></span><button id="logoutBtn">↪</button></div>
+    </div>
+  </aside>
+  <div class="main-column">
+    <header class="topbar">
+      <div class="mobile-brand"><div class="logo">L</div><div><div class="brand-name">LMAX CLOUD</div><div class="brand-sub">BUSINESS INTELLIGENCE</div></div></div>
+      <div class="crumb"><span>Workspace</span><b>/</b><strong id="crumbTitle">Обзор</strong></div>
+      <div class="top-actions"><span class="system-status"><i></i> Система активна</span><button class="iconbtn" id="mobileSettings" aria-label="Настройки">⚙</button></div>
+    </header>
+    <div class="content-area">
   <section id="home" class="page active">
-    <h1 class="heading">Обзор магазина</h1><p class="subhead" id="todayLabel">Всё важное — в одном месте</p>
+    <div class="welcome-row"><div><div class="eyebrow-line">LMAX BUSINESS OS <span class="live-pill"><i></i> LIVE WORKSPACE</span></div><h1 class="heading">Центр управления</h1><p class="subhead" id="todayLabel">Все процессы бизнеса в одном пространстве</p></div><div class="welcome-orb"><span>✧</span><small>AI</small></div></div>
+    <div class="command-panel">
+      <div class="command-top"><div class="ai-mark">✧</div><div class="command-copy"><strong>LMAX Intelligence</strong><small>Ваш бизнес-ассистент</small></div><span class="online-tag"><i></i> ГОТОВ</span></div>
+      <div class="command-prompt">Что сегодня нужно сделать?</div>
+      <div class="command-actions"><button data-goto="chat">✧ Открыть AI-чат</button><button data-goto="invoices">＋ Новая закупка</button><button data-goto="finance">↗ Финансовый обзор</button></div>
+    </div>
+    <div class="overview-label"><span>BUSINESS OVERVIEW</span><small>Текущий месяц</small></div>
     <div class="glass hero"><div class="eyebrow"><span class="dot"></span> Чистая прибыль за месяц</div><div class="hero-number" id="netProfit">0 сомони</div><div class="month" id="monthLabel"></div></div>
     <div class="grid2">
       <div class="glass stat"><div class="stat-label"><span class="stat-icon">↗</span> Доходы</div><div class="stat-val positive" id="monthIncome">0</div></div>
@@ -70,6 +141,13 @@
     <div class="section-head"><h2>Товары и прибыль</h2><button class="linkbtn" data-goto="invoices">Все накладные →</button></div>
     <div class="item-list" id="homeProducts"></div>
     <button class="fab wide" data-action="new-invoice">＋ Добавить накладную</button>
+    <div class="overview-label workspace-label"><span>WORKSPACES</span><small>Быстрый доступ</small></div>
+    <div class="workspace-grid">
+      <button class="workspace-tile" data-goto="phones"><span class="tile-icon cyan">▣</span><strong>Склад и товары</strong><small>Устройства, остатки, статусы</small><b>Открыть пространство ↗</b></button>
+      <button class="workspace-tile" data-goto="invoices"><span class="tile-icon violet">▤</span><strong>China Supply</strong><small>Закупки, доставка, накладные</small><b>Открыть пространство ↗</b></button>
+      <button class="workspace-tile" data-goto="finance"><span class="tile-icon green">◈</span><strong>Финансовый центр</strong><small>Доходы, расходы и долги</small><b>Открыть пространство ↗</b></button>
+      <button class="workspace-tile" data-goto="instagram"><span class="tile-icon pink">◎</span><strong>Social Studio</strong><small>Контент и ответы клиентам</small><b>Открыть пространство ↗</b></button>
+    </div>
   </section>
   <section id="invoices" class="page">
     <h1 class="heading">Накладные</h1><p class="subhead">Закупки, доставка и движение товара</p>
@@ -114,14 +192,14 @@
     <div class="section-head"><h2>Напоминание о посте</h2></div>
     <div class="glass setting-line"><div class="split"><span class="row-title">Напоминать каждый день</span><input type="checkbox" id="reminderToggle" style="width:20px;height:20px;accent-color:#7c71ff"></div><div class="row-sub">Время можно изменить в настройках</div></div>
   </section>
+</div></div>
 </main>
-<nav class="nav">
-  <button class="active" data-tab="home"><span class="navico">⌂</span>Главная</button>
-  <button data-tab="chat"><span class="navico">✧</span>ИИ-чат</button>
-  <button data-tab="invoices"><span class="navico">▤</span>Накладные</button>
-  <button data-tab="phones"><span class="navico">▣</span>Телефоны</button>
+<nav class="nav mobile-nav">
+  <button class="active" data-tab="home"><span class="navico">◫</span>Обзор</button>
+  <button data-tab="chat"><span class="navico">✧</span>AI</button>
+  <button data-tab="invoices"><span class="navico">▤</span>Закупки</button>
+  <button data-tab="phones"><span class="navico">▣</span>Склад</button>
   <button data-tab="finance"><span class="navico">◈</span>Финансы</button>
-  <button data-tab="instagram"><span class="navico">◎</span>Instagram</button>
 </nav>
 <div class="overlay" id="overlay"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
@@ -131,6 +209,7 @@
 <div class="jrow"><button id="jTalk">🎙 Говорить</button><button id="jWakeBtn">Режим «Джарвис»: выкл</button><button id="jSpeak">🔊 Прослушать</button><button id="jStop">⏹ Стоп</button></div><div id="jAct"></div><div id="jHint" style="color:var(--muted);font-size:12px;margin-top:8px"></div></div>
 <script>
 (()=>{'use strict';
+const mobileSettings=document.getElementById('mobileSettings');if(mobileSettings)mobileSettings.addEventListener('click',()=>document.getElementById('settingsBtn')?.click());
 const DB_NAME='lmax-ai-local', DB_STORE='app', DB_KEY='state';
 const defaults={rate:1.45,invoices:[],expenses:[],debts:[],reminder:false,reminderTime:'18:00',igDraft:''};
 let state={...defaults},db,filter='Все';
@@ -159,7 +238,7 @@ $('#debtList').innerHTML=state.debts.length?state.debts.map(x=>`<div class="glas
 let products=state.invoices;$('#igProduct').innerHTML=products.length?products.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join(''):'<option value="">Нет товаров — добавьте накладную</option>';$('#reminderToggle').checked=!!state.reminder;
 }
 function invoiceCard(x){let img=x.photo?`<img src="${x.photo}" alt="">`:'📱';let p=unitProfit(x);return `<div class="glass product-row"><div class="phone-thumb">${img}</div><div class="row-main" data-edit-invoice="${x.id}"><div class="row-title">${esc(x.name||'Без названия')}</div><div class="row-sub">Закупка ${money(cost(x))} · Продажа ${money(x.sell)}</div><div class="row-sub"><span class="pill ${statusClass(x.status)}">${esc(x.status||'В пути')}</span> · ${soldCount(x)}/${Number(x.qty||0)} продано</div></div><div class="row-price ${p<0?'negative':'positive'}">${money(p)}<small>прибыль / шт.</small><button class="linkbtn" data-edit-invoice="${x.id}">Изменить</button></div></div>`}
-function goto(tab){$$('.page').forEach(p=>p.classList.toggle('active',p.id===tab));$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));window.scrollTo({top:0,behavior:'smooth'})}
+function goto(tab){$$('.page').forEach(p=>p.classList.toggle('active',p.id===tab));$$('.nav button,.side-nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));const labels={home:'Обзор',chat:'LMAX Intelligence',invoices:'Закупки и накладные',phones:'Склад и товары',finance:'Финансы',instagram:'Social Studio'};const crumb=document.getElementById('crumbTitle');if(crumb)crumb.textContent=labels[tab]||'Workspace';window.scrollTo({top:0,behavior:'smooth'})}
 function showSheet(title,html){$('#sheet').innerHTML=`<div class="sheet-top"><h3>${title}</h3><button class="close" id="closeSheet">×</button></div>${html}`;$('#overlay').classList.add('open');$('#closeSheet').onclick=closeSheet}
 function closeSheet(){$('#overlay').classList.remove('open')}
 function imageData(file,max=1000){return new Promise(resolve=>{if(!file){resolve('');return}let fr=new FileReader();fr.onload=()=>{let im=new Image();im.onload=()=>{let scale=Math.min(1,max/Math.max(im.width,im.height));let c=document.createElement('canvas');c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);c.getContext('2d').drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',.78))};im.onerror=()=>resolve('');im.src=fr.result};fr.onerror=()=>resolve('');fr.readAsDataURL(file)})}
@@ -208,7 +287,7 @@ else{let x=state.invoices.find(a=>a.id===$('#igProduct').value);if(!x){toast('С
 $('#igOutput').textContent=out;state.igDraft=out;save()}
 function share(platform){let text=$('#igOutput').textContent;if(!text||text.startsWith('Выберите')){toast('Сначала подготовьте текст');return}let url=platform==='whatsapp'?`https://wa.me/?text=${encodeURIComponent(text)}`:platform==='telegram'?`https://t.me/share/url?url=${encodeURIComponent('https://instagram.com/')}&text=${encodeURIComponent(text)}`:'https://www.instagram.com/';window.open(url,'_blank','noopener');}
 function reminderCheck(){if(!state.reminder)return;let k='lmax-last-reminder',now=new Date(),today=now.toISOString().slice(0,10),[h,m]=state.reminderTime.split(':').map(Number);if(now.getHours()===h&&now.getMinutes()===m&&localStorage.getItem(k)!==today){localStorage.setItem(k,today);if('Notification'in window&&Notification.permission==='granted')new Notification('LMAX AI',{body:'Пора опубликовать пост в Instagram 📱'});else toast('Пора опубликовать пост в Instagram 📱')}}
-$$('.nav button').forEach(b=>b.onclick=()=>goto(b.dataset.tab));$$('[data-goto]').forEach(b=>b.onclick=()=>goto(b.dataset.goto));
+$$('.nav button,.side-nav button').forEach(b=>b.onclick=()=>goto(b.dataset.tab));$$('[data-goto]').forEach(b=>b.onclick=()=>goto(b.dataset.goto));
 document.addEventListener('click',e=>{let n=e.target.closest('[data-action]');if(n&&n.dataset.action==='new-invoice')invoiceForm();let ed=e.target.closest('[data-edit-invoice]');if(ed){let x=state.invoices.find(a=>a.id===ed.dataset.editInvoice);if(x)invoiceForm(x)}let de=e.target.closest('[data-delete-expense]');if(de){state.expenses=state.expenses.filter(x=>x.id!==de.dataset.deleteExpense);save();render()}let paid=e.target.closest('[data-paid-debt]');if(paid){state.debts=state.debts.filter(x=>x.id!==paid.dataset.paidDebt);save();render();toast('Долг отмечен как оплаченный')}});
 $('#statusFilters').onclick=e=>{let b=e.target.closest('[data-filter]');if(!b)return;filter=b.dataset.filter;$$('#statusFilters .filter').forEach(x=>x.classList.toggle('active',x===b));render()};
 $('#rateInput').onchange=e=>{let n=Number(e.target.value);if(n>0){state.rate=n;save();render();toast('Курс обновлён')}else{e.target.value=state.rate;toast('Введите курс больше нуля')}};
